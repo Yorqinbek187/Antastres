@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anti-Stress Games</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: linear-gradient(135deg, #11141f 0%, #1b2233 45%, #2c3142 100%);
+      --panel: rgba(255, 255, 255, 0.14);
+      --panel-strong: rgba(255, 255, 255, 0.2);
+      --text: #f3f3ff;
+      --muted: #c4c9da;
+      --accent: #8f83ff;
+      --accent-2: #7bc4ff;
+      --accent-3: #b9f3d3;
+      --shadow: 0 20px 45px rgba(7, 10, 25, 0.3);
+      --border: rgba(255, 255, 255, 0.22);
+    }
+
+    body.light {
+      color-scheme: light;
+      --bg: linear-gradient(135deg, #fef8ff 0%, #eef4ff 40%, #e8f6ef 100%);
+      --panel: rgba(255, 255, 255, 0.72);
+      --panel-strong: rgba(255, 255, 255, 0.95);
+      --text: #24304b;
+      --muted: #5f6981;
+      --accent: #8d72ff;
+      --accent-2: #58a6ff;
+      --accent-3: #6bbd8d;
+      --shadow: 0 18px 40px rgba(92, 117, 150, 0.18);
+      --border: rgba(109, 132, 175, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at top left, rgba(143,131,255,0.16), transparent 22%), radial-gradient(circle at bottom right, rgba(105,188,255,0.18), transparent 25%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button, .chip {
+      border: 1px solid var(--border);
+      background: var(--panel-strong);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      font: inherit;
+    }
+
+    button:hover, .chip:hover { transform: translateY(-1px); }
+
+    button:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .hero-card, .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin: 0 0 12px;
+    }
+
+    .hero-card p { color: var(--muted); line-height: 1.6; margin: 0 0 16px; }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip { font-size: 0.92rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .game-card {
+      position: relative;
+      text-align: left;
+      padding: 20px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--panel-strong);
+      box-shadow: var(--shadow);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(143,131,255,0.26), transparent 70%);
+      pointer-events: none;
+    }
+
+    .game-card .icon { font-size: 1.7rem; margin-bottom: 12px; }
+    .game-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .game-card p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+    .game-card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--muted); font-size: 0.86rem; }
+    .game-card.completed { border-color: rgba(107,189,141,0.55); }
+    .game-card.completed .meta span { color: var(--accent-3); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .game-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) 320px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .game-stage, .game-info {
+      border-radius: 28px;
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .game-stage { min-height: 480px; }
+    .game-info h3 { margin-top: 0; }
+    .game-info p, .game-info li { color: var(--muted); line-height: 1.65; }
+    .game-info ul { padding-left: 16px; }
+
+    .control-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    .bubble-board {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .bubble {
+      border: none;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(143,131,255,0.35));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 24px rgba(31, 36, 58, 0.16);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+
+    .bubble.popped {
+      transform: scale(0.6);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bubble::after {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.03));
+      display: block;
+    }
+
+    .canvas-wrap {
+      height: 360px;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .breathing-circle {
+      width: 220px;
+      height: 220px;
+      margin: 24px auto 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), rgba(143,131,255,0.35));
+      box-shadow: inset 0 0 50px rgba(255,255,255,0.2), 0 30px 60px rgba(0,0,0,0.2);
+      transition: transform 0.6s ease;
+      text-align: center;
+      padding: 22px;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    .stress-ball {
+      width: 190px; height: 190px; border-radius: 42%; margin: 24px auto 0;
+      background: linear-gradient(135deg, rgba(143,131,255,0.65), rgba(125,212,252,0.85));
+      box-shadow: inset 0 20px 35px rgba(255,255,255,0.28), 0 25px 50px rgba(0,0,0,0.2);
+      transition: transform 0.12s ease, border-radius 0.12s ease;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .slime {
+      width: 180px; height: 180px; margin: 24px auto 0; border-radius: 60% 40% 70% 30%;
+      background: linear-gradient(135deg, rgba(155,233,199,0.95), rgba(109,183,255,0.8));
+      box-shadow: inset 0 10px 18px rgba(255,255,255,0.35), 0 24px 45px rgba(33, 49, 82, 0.2);
+      transition: transform 0.16s ease, border-radius 0.16s ease;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .puzzle-board {
+      position: relative;
+      height: 360px;
+      margin-top: 16px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(143,131,255,0.12));
+      overflow: hidden;
+    }
+
+    .puzzle-slot, .puzzle-piece {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      border: 1px dashed rgba(255,255,255,0.5);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .puzzle-piece {
+      background: linear-gradient(135deg, rgba(255,255,255,0.32), rgba(143,131,255,0.3));
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+      cursor: grab;
+    }
+
+    .puzzle-piece.dragging { cursor: grabbing; }
+    .puzzle-piece.correct { border-color: rgba(107,189,141,0.8); box-shadow: inset 0 0 0 2px rgba(107,189,141,0.7); }
+
+    .type-field {
+      width: 100%; min-height: 140px; resize: vertical; border-radius: 20px; padding: 16px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.16); color: var(--text); font: inherit;
+      margin-top: 16px;
+    }
+
+    .dissolve-preview {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; min-height: 80px; padding: 12px; border-radius: 18px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .dissolve-char {
+      border-radius: 999px; padding: 6px 8px; background: rgba(143,131,255,0.2); animation: dissolve 0.8s ease forwards;
+      font-size: 0.95rem;
+    }
+
+    @keyframes dissolve {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.7); opacity: 0; }
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(8, 11, 20, 0.58); display: none; align-items: center; justify-content: center; padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .modal {
+      width: min(460px, 100%);
+      border-radius: 26px;
+      padding: 24px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .modal h3 { margin-top: 0; }
+    .modal form { display: grid; gap: 12px; }
+    .modal input {
+      width: 100%; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,0.16); color: var(--text); padding: 12px 14px; font: inherit;
+    }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; padding: 12px 16px; border-radius: 999px; background: rgba(28, 35, 53, 0.94); color: white; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); transition: all 0.2s ease; pointer-events: none; z-index: 60;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero, .game-shell { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .app { padding: 14px 14px 42px; }
+      .topbar { flex-direction: column; align-items: stretch; }
+      .toolbar { justify-content: flex-start; }
+      .grid { grid-template-columns: 1fr; }
+      .bubble-board { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">✦</div>
+        <div>
+          <h1>Anti-Stress Games</h1>
+          <p>Calm, breathe, and reset.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="backBtn" aria-label="Go back">←</button>
+        <button id="forwardBtn" aria-label="Go forward">→</button>
+        <button id="homeBtn">Home</button>
+        <button id="themeBtn">☀︎</button>
+        <button id="soundBtn">🔊</button>
+        <button id="authBtn" class="btn-primary">Sign In</button>
+      </div>
+    </header>
+
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <div class="hero-card">
+          <h2>Choose a gentle ritual for your nervous system.</h2>
+          <p>Move through ten elegant mini-games designed to soften stress with tactile, visual, and audio calm. Each session is private, local, and beautifully paced.</p>
+          <div class="hero-stats">
+            <span class="chip">10 mini-games</span>
+            <span class="chip">Local progress</span>
+            <span class="chip">Soft audio</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Current focus</h3>
+          <p id="focusText">A calm, reflective moment that feels like a deep exhale.</p>
+          <div class="control-row">
+            <button class="btn-primary" id="randomGameBtn">Open a calming game</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="gameGrid" class="grid"></div>
+    </section>
+
+    <section id="gameView" class="view">
+      <div class="game-shell">
+        <div class="game-stage">
+          <div class="control-row" style="margin-top:0;">
+            <button id="closeGameBtn">← Back to library</button>
+          </div>
+          <div id="gameStageContent"></div>
+        </div>
+        <aside class="game-info">
+          <h3 id="gameTitle">Game</h3>
+          <p id="gameDescription"></p>
+          <ul id="gameTips"></ul>
+          <div class="control-row">
+            <button id="markDoneBtn" class="btn-primary">Mark as complete</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Sign Up</h3>
+      <p id="modalSubtitle">Create a local account to save your progress and return later.</p>
+      <form id="authForm">
+        <input id="authName" placeholder="Display name" required />
+        <input id="authEmail" type="email" placeholder="Email" required />
+        <input id="authPassword" type="password" placeholder="Password" required />
+        <div class="control-row">
+          <button class="btn-primary" type="submit" id="authSubmitBtn">Create account</button>
+          <button type="button" id="switchModeBtn">Switch to Log In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const games = [
+      {
+        id: 'bubble-wrap',
+        title: 'Bubble Wrap Popper',
+        icon: '🫧',
+        description: 'Tap the bubbles until your hands feel lighter.',
+        tips: ['Each pop plays a tiny bright tone.', 'Use the sound toggle if you want silence.']
+      },
+      {
+        id: 'zen-sand',
+        title: 'Zen Sand Garden',
+        icon: '🌾',
+        description: 'Trace soft lines across a sand-like canvas and let your thoughts settle.',
+        tips: ['The canvas behaves like a calming sketchbook.', 'Longer strokes create a richer texture.']
+      },
+      {
+        id: 'rain',
+        title: 'Interactive Rain Drops',
+        icon: '🌧️',
+        description: 'Watch rain fall while you breathe and listen to a gentle pattern.',
+        tips: ['Tap the scene to create a fresh sprinkle.', 'The sound is light and steady.']
+      },
+      {
+        id: 'breathing',
+        title: 'Color Breathing Circle',
+        icon: '💜',
+        description: 'Follow the breath pace with a changing circle and a steady timer.',
+        tips: ['Breathe in as the circle grows.', 'Let it soften as it shrinks.']
+      },
+      {
+        id: 'stress-ball',
+        title: 'Stress Ball Squeezer',
+        icon: '🫠',
+        description: 'Squeeze the orb to release tension with a tactile motion.',
+        tips: ['Hold and release slowly.', 'The shape responds to your grip.']
+      },
+      {
+        id: 'jigsaw',
+        title: 'Calm Jigsaw Puzzle',
+        icon: '🧩',
+        description: 'Arrange the pieces into a peaceful pattern with a simple drag-and-drop.',
+        tips: ['Drop pieces into the matching slots.', 'Each correct fit adds clarity.']
+      },
+      {
+        id: 'slime',
+        title: 'Satisfying Slime',
+        icon: '🫙',
+        description: 'Stretch and pull the slime into a reassuring, fluid shape.',
+        tips: ['Slow motions feel best.', 'The movement is intentionally soft.']
+      },
+      {
+        id: 'type',
+        title: 'Type Stress Away',
+        icon: '⌨️',
+        description: 'Type your thoughts and watch them dissolve into gentle particles.',
+        tips: ['Let the words fall away.', 'Short, repetitive phrases work best.']
+      },
+      {
+        id: 'feather',
+        title: 'Feather Balance',
+        icon: '🪶',
+        description: 'Guide a feather as it balances in the air with a floating rhythm.',
+        tips: ['Move slowly with the pointer.', 'The feather prefers calm motion.']
+      },
+      {
+        id: 'mandala',
+        title: 'Kaleidoscope Mandala Drawer',
+        icon: '🌀',
+        description: 'Draw mirrored patterns that bloom into a meditative mandala.',
+        tips: ['Keep your strokes smooth.', 'The symmetry creates a soothing effect.']
+      }
+    ];
+
+    const STORAGE = {
+      users: 'antiStressUsers',
+      currentUser: 'antiStressCurrentUser',
+      progress: 'antiStressProgress',
+      settings: 'antiStressSettings',
+      lastView: 'antiStressLastView'
+    };
+
+    const state = {
+      view: 'home',
+      gameId: null,
+      history: [{ view: 'home', gameId: null }],
+      historyIndex: 0,
+      theme: 'dark',
+      soundEnabled: true,
+      currentUser: null,
+      users: [],
+      progress: {},
+      authMode: 'signup',
+      audioContext: null,
+      activeAnimation: null
+    };
+
+    const homeView = document.getElementById('homeView');
+    const gameView = document.getElementById('gameView');
+    const gameGrid = document.getElementById('gameGrid');
+    const gameStageContent = document.getElementById('gameStageContent');
+    const gameTitle = document.getElementById('gameTitle');
+    const gameDescription = document.getElementById('gameDescription');
+    const gameTips = document.getElementById('gameTips');
+    const focusText = document.getElementById('focusText');
+    const toast = document.getElementById('toast');
+    const authModal = document.getElementById('authModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const authForm = document.getElementById('authForm');
+    const authName = document.getElementById('authName');
+    const authEmail = document.getElementById('authEmail');
+    const authPassword = document.getElementById('authPassword');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const switchModeBtn = document.getElementById('switchModeBtn');
+
+    function init() {
+      loadPersistedState();
+      bindEvents();
+      render();
+      setTimeout(() => showToast('Welcome back. Your calm space is ready.'), 250);
+    }
+
+    function loadPersistedState() {
+      try {
+        const savedUsers = JSON.parse(localStorage.getItem(STORAGE.users) || '[]');
+        const savedProgress = JSON.parse(localStorage.getItem(STORAGE.progress) || '{}');
+        const savedSettings = JSON.parse(localStorage.getItem(STORAGE.settings) || '{}');
+        const lastView = JSON.parse(localStorage.getItem(STORAGE.lastView) || 'null');
+        const currentUser = localStorage.getItem(STORAGE.currentUser);
+
+        state.users = Array.isArray(savedUsers) ? savedUsers : [];
+        state.progress = savedProgress || {};
+        state.theme = savedSettings.theme || 'dark';
+        state.soundEnabled = savedSettings.soundEnabled !== false;
+        state.currentUser = currentUser || null;
+
+        if (lastView && lastView.view) {
+          state.view = lastView.view;
+          state.gameId = lastView.gameId || null;
+          state.history = [{ view: 'home', gameId: null }, lastView];
+          state.historyIndex = 1;
+        }
+      } catch (error) {
+        console.warn('Could not restore local state', error);
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById('backBtn').addEventListener('click', () => navigateBack());
+      document.getElementById('forwardBtn').addEventListener('click', () => navigateForward());
+      document.getElementById('homeBtn').addEventListener('click', () => navigateTo('home', null));
+      document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+      document.getElementById('soundBtn').addEventListener('click', toggleSound);
+      document.getElementById('authBtn').addEventListener('click', () => openAuthModal());
+      document.getElementById('randomGameBtn').addEventListener('click', () => {
+        const next = games[Math.floor(Math.random() * games.length)];
+        navigateTo('game', next.id);
+      });
+      document.getElementById('closeGameBtn').addEventListener('click', () => navigateTo('home', null));
+      document.getElementById('markDoneBtn').addEventListener('click', markCurrentGameComplete);
+      document.getElementById('switchModeBtn').addEventListener('click', toggleAuthMode);
+      authForm.addEventListener('submit', submitAuth);
+      gameGrid.addEventListener('click', (event) => {
+        const card = event.target.closest('.game-card');
+        if (card) navigateTo('game', card.dataset.gameId);
+      });
+      window.addEventListener('beforeunload', persistState);
+      window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeAuthModal();
+      });
+      authModal.addEventListener('click', (event) => {
+        if (event.target === authModal) closeAuthModal();
+      });
+    }
+
+    function render() {
+      document.body.classList.toggle('light', state.theme === 'light');
+      document.getElementById('themeBtn').textContent = state.theme === 'light' ? '☾' : '☀︎';
+      document.getElementById('soundBtn').textContent = state.soundEnabled ? '🔊' : '🔈';
+      document.getElementById('authBtn').textContent = state.currentUser ? `Hi, ${state.currentUser.name}` : 'Sign In';
+      document.getElementById('backBtn').disabled = state.historyIndex === 0;
+      document.getElementById('forwardBtn').disabled = state.historyIndex >= state.history.length - 1;
+
+      homeView.classList.toggle('active', state.view === 'home');
+      gameView.classList.toggle('active', state.view === 'game');
+
+      if (state.view === 'home') {
+        renderGrid();
+        const greeting = state.currentUser ? `Welcome back, ${state.currentUser.name}.` : 'Your next calm ritual is waiting.';
+        focusText.textContent = greeting;
+      } else {
+        renderGame();
+      }
+
+      persistState();
+    }
+
+    function renderGrid() {
+      gameGrid.innerHTML = games.map((game) => {
+        const done = state.progress[game.id];
+        return `
+          <button class="game-card ${done ? 'completed' : ''}" data-game-id="${game.id}">
+            <div>
+              <div class="icon">${game.icon}</div>
+              <h3>${game.title}</h3>
+              <p>${game.description}</p>
+            </div>
+            <div class="meta">
+              <span>${done ? 'Completed' : 'Ready'}</span>
+              <span>Open ↗</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderGame() {
+      const game = games.find((item) => item.id === state.gameId) || games[0];
+      gameTitle.textContent = game.title;
+      gameDescription.textContent = game.description;
+      gameTips.innerHTML = game.tips.map((tip) => `<li>${tip}</li>`).join('');
+      gameStageContent.innerHTML = '';
+
+      switch (game.id) {
+        case 'bubble-wrap':
+          renderBubbleWrap();
+          break;
+        case 'zen-sand':
+          renderSandGarden();
+          break;
+        case 'rain':
+          renderRain();
+          break;
+        case 'breathing':
+          renderBreathing();
+          break;
+        case 'stress-ball':
+          renderStressBall();
+          break;
+        case 'jigsaw':
+          renderJigsaw();
+          break;
+        case 'slime':
+          renderSlime();
+          break;
+        case 'type':
+          renderTypeStressAway();
+          break;
+        case 'feather':
+          renderFeather();
+          break;
+        case 'mandala':
+          renderMandala();
+          break;
+        default:
+          gameStageContent.innerHTML = '<p>Nothing to show yet.</p>';
+      }
+    }
+
+    function navigateTo(view, gameId) {
+      if (view === 'game' && gameId) {
+        state.history = state.history.slice(0, state.historyIndex + 1);
+        state.history.push({ view: 'game', gameId });
+        state.historyIndex = state.history.length - 1;
+      } else {
+        state.history = state.history.slice(0, state.historyIndex + 1);
+        state.history.push({ view, gameId: null });
+        state.historyIndex = state.history.length - 1;
+      }
+      state.view = view;
+      state.gameId = gameId || null;
+      render();
+    }
+
+    function navigateBack() {
+      if (state.historyIndex > 0) {
+        state.historyIndex -= 1;
+        const entry = state.history[state.historyIndex];
+        state.view = entry.view;
+        state.gameId = entry.gameId || null;
+        render();
+      }
+    }
+
+    function navigateForward() {
+      if (state.historyIndex < state.history.length - 1) {
+        state.historyIndex += 1;
+        const entry = state.history[state.historyIndex];
+        state.view = entry.view;
+        state.gameId = entry.gameId || null;
+        render();
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      render();
+      showToast(`Theme switched to ${state.theme}.`);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      render();
+      showToast(state.soundEnabled ? 'Sound on.' : 'Sound off.');
+    }
+
+    function openAuthModal() {
+      if (state.currentUser) {
+        state.currentUser = null;
+        localStorage.removeItem(STORAGE.currentUser);
+        render();
+        showToast('Signed out locally.');
+        return;
+      }
+      authModal.classList.add('active');
+      authName.value = '';
+      authEmail.value = '';
+      authPassword.value = '';
+      setAuthMode('signup');
+    }
+
+    function closeAuthModal() {
+      authModal.classList.remove('active');
+    }
+
+    function toggleAuthMode() {
+      setAuthMode(state.authMode === 'signup' ? 'login' : 'signup');
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      modalTitle.textContent = mode === 'signup' ? 'Sign Up' : 'Log In';
+      modalSubtitle.textContent = mode === 'signup' ? 'Create a local account to save your progress.' : 'Log back in to your saved profile.';
+      authSubmitBtn.textContent = mode === 'signup' ? 'Create account' : 'Log in';
+      switchModeBtn.textContent = mode === 'signup' ? 'Switch to Log In' : 'Switch to Sign Up';
+    }
+
+    function submitAuth(event) {
+      event.preventDefault();
+      const name = authName.value.trim();
+      const email = authEmail.value.trim();
+      const password = authPassword.value.trim();
+      if (!name || !email || !password) {
+        showToast('Please complete every field.');
+        return;
+      }
+
+      if (state.authMode === 'signup') {
+        const exists = state.users.find((user) => user.email.toLowerCase() === email.toLowerCase());
+        if (exists) {
+          showToast('That email already exists. Please log in instead.');
+          return;
+        }
+        const user = { id: crypto.randomUUID(), name, email, password };
+        state.users.push(user);
+        localStorage.setItem(STORAGE.users, JSON.stringify(state.users));
+        state.currentUser = user;
+        localStorage.setItem(STORAGE.currentUser, user.id);
+        closeAuthModal();
+        render();
+        showToast(`Welcome aboard, ${user.name}.`);
+      } else {
+        const match = state.users.find((user) => user.email.toLowerCase() === email.toLowerCase() && user.password === password);
+        if (!match) {
+          showToast('That email or password does not match.');
+          return;
+        }
+        state.currentUser = match;
+        localStorage.setItem(STORAGE.currentUser, match.id);
+        closeAuthModal();
+        render();
+        showToast(`Welcome back, ${match.name}.`);
+      }
+    }
+
+    function markCurrentGameComplete() {
+      if (!state.gameId) return;
+      state.progress[state.gameId] = true;
+      persistState();
+      render();
+      showToast('Marked as complete and saved.');
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE.progress, JSON.stringify(state.progress));
+      localStorage.setItem(STORAGE.settings, JSON.stringify({ theme: state.theme, soundEnabled: state.soundEnabled }));
+      localStorage.setItem(STORAGE.lastView, JSON.stringify({ view: state.view, gameId: state.gameId }));
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.timeout);
+      showToast.timeout = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function getAudioContext() {
+      if (!state.audioContext) {
+        state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (state.audioContext.state === 'suspended') state.audioContext.resume();
+      return state.audioContext;
+    }
+
+    function playTone(frequency, duration, type = 'sine', gainValue = 0.035, detune = 0) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioContext();
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, ctx.currentTime);
+      oscillator.detune.setValueAtTime(detune, ctx.currentTime);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(gainValue, ctx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start();
+      oscillator.stop(ctx.currentTime + duration + 0.05);
+    }
+
+    function playSequence(pattern) {
+      if (!state.soundEnabled) return;
+      pattern.forEach((step, index) => {
+        setTimeout(() => playTone(step[0], step[1], step[2], step[3], step[4] || 0), index * 140);
+      });
+    }
+
+    function renderBubbleWrap() {
+      const board = document.createElement('div');
+      board.className = 'bubble-board';
+      for (let i = 0; i < 24; i += 1) {
+        const bubble = document.createElement('button');
+        bubble.className = 'bubble';
+        bubble.type = 'button';
+        bubble.addEventListener('click', () => {
+          bubble.classList.add('popped');
+          playTone(460 + i * 8, 0.1, 'triangle', 0.025);
+          if (board.querySelectorAll('.bubble.popped').length === board.querySelectorAll('.bubble').length) {
+            showToast('A tiny burst of calm complete.');
+          }
+        });
+        board.appendChild(bubble);
+      }
+      gameStageContent.innerHTML = '';
+      gameStageContent.appendChild(board);
+      gameStageContent.insertAdjacentHTML('beforeend', '<div class="control-row"><button class="btn-primary" id="bubbleDoneBtn">Finish this round</button></div>');
+      document.getElementById('bubbleDoneBtn').addEventListener('click', markCurrentGameComplete);
+    }
+
+    function renderSandGarden() {
+      gameStageContent.innerHTML = `
+        <div class="canvas-wrap">
+          <canvas id="sandCanvas"></canvas>
+        </div>
+        <div class="control-row"><button class="btn-primary" id="sandResetBtn">Clear</button></div>
+      `;
+      const canvas = document.getElementById('sandCanvas');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      let drawing = false;
+      let lastPoint = null;
+      function drawLine(x, y) {
+        if (!lastPoint) {
+          lastPoint = { x, y };
+          return;
+        }
+        ctx.strokeStyle = 'rgba(255, 237, 175, 0.7)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(lastPoint.x, lastPoint.y);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        lastPoint = { x, y };
+        playTone(240 + Math.random() * 40, 0.05, 'sine', 0.012);
+      }
+      canvas.addEventListener('pointerdown', (event) => {
+        drawing = true;
+        const rect = canvas.getBoundingClientRect();
+        lastPoint = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      });
+      canvas.addEventListener('pointermove', (event) => {
+        if (!drawing) return;
+        const rect = canvas.getBoundingClientRect();
+        drawLine(event.clientX - rect.left, event.clientY - rect.top);
+      });
+      canvas.addEventListener('pointerup', () => {
+        drawing = false;
+        lastPoint = null;
+      });
+      document.getElementById('sandResetBtn').addEventListener('click', () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+    }
+
+    function renderRain() {
+      gameStageContent.innerHTML = `
+        <div class="canvas-wrap">
+          <canvas id="rainCanvas"></canvas>
+        </div>
+        <div class="control-row"><button class="btn-primary" id="rainSprinkleBtn">Add a sprinkle</button></div>
+      `;
+      const canvas = document.getElementById('rainCanvas');
+      const ctx = canvas.getContext('2d');
+      const drops = Array.from({ length: 110 }, () => ({
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        speed: 1.8 + Math.random() * 2.3,
+        length: 8 + Math.random() * 12
+      }));
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * (window.devicePixelRatio || 1);
+        canvas.height = rect.height * (window.devicePixelRatio || 1);
+        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function animate() {
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        ctx.strokeStyle = 'rgba(156, 196, 255, 0.7)';
+        ctx.lineWidth = 1.1;
+        drops.forEach((drop) => {
+          drop.y += drop.speed;
+          drop.x += 0.08;
+          if (drop.y > rect.height + 20) {
+            drop.y = -20;
+            drop.x = Math.random() * rect.width;
+          }
+          ctx.beginPath();
+          ctx.moveTo(drop.x, drop.y);
+          ctx.lineTo(drop.x - 0.5, drop.y + drop.length);
+          ctx.stroke();
+        });
+        state.activeAnimation = requestAnimationFrame(animate);
+      }
+      animate();
+      canvas.addEventListener('pointerdown', () => {
+        playSequence([[500, 0.06, 'triangle', 0.02], [700, 0.06, 'triangle', 0.02]]);
+      });
+      document.getElementById('rainSprinkleBtn').addEventListener('click', () => {
+        playSequence([[620, 0.08, 'sine', 0.024], [540, 0.08, 'sine', 0.024], [680, 0.08, 'sine', 0.024]]);
+      });
+    }
+
+    function renderBreathing() {
+      gameStageContent.innerHTML = `
+        <div class="breathing-circle" id="breathingCircle">
+          <div><div id="breathLabel">Breathe in</div><div id="breathCount">4:00</div></div>
+        </div>
+      `;
+      let phase = 'inhale';
+      let timer = 4;
+      const circle = document.getElementById('breathingCircle');
+      const label = document.getElementById('breathLabel');
+      const count = document.getElementById('breathCount');
+      const step = () => {
+        const cycle = phase === 'inhale' ? 4 : phase === 'hold' ? 4 : 6;
+        if (timer <= 0) {
+          if (phase === 'inhale') {
+            phase = 'hold';
+            label.textContent = 'Hold';
+            timer = 4;
+            playTone(430, 0.1, 'sine', 0.025);
+          } else if (phase === 'hold') {
+            phase = 'exhale';
+            label.textContent = 'Breathe out';
+            timer = 6;
+            playTone(310, 0.12, 'sine', 0.025);
+          } else {
+            phase = 'inhale';
+            label.textContent = 'Breathe in';
+            timer = 4;
+            playTone(380, 0.1, 'triangle', 0.025);
+          }
+        }
+        const ratio = phase === 'inhale' ? 1 - timer / 4 : phase === 'hold' ? 0.95 : timer / 6;
+        circle.style.transform = `scale(${0.85 + ratio * 0.3})`;
+        count.textContent = `${timer.toFixed(0)}s`;
+        timer -= 0.2;
+        setTimeout(step, 200);
+      };
+      step();
+    }
+
+    function renderStressBall() {
+      gameStageContent.innerHTML = `
+        <div style="display:grid;place-items:center;">
+          <div class="stress-ball" id="stressBall"></div>
+        </div>
+      `;
+      const ball = document.getElementById('stressBall');
+      let active = false;
+      ball.addEventListener('pointerdown', () => {
+        active = true;
+        ball.style.transform = 'scale(0.88)';
+        ball.style.borderRadius = '44%';
+        playTone(220, 0.08, 'triangle', 0.018);
+      });
+      ball.addEventListener('pointerup', end); 
+      ball.addEventListener('pointerleave', end);
+      function end() {
+        if (!active) return;
+        active = false;
+        ball.style.transform = 'scale(1)';
+        ball.style.borderRadius = '42%';
+      }
+    }
+
+    function renderJigsaw() {
+      gameStageContent.innerHTML = `
+        <div class="puzzle-board" id="puzzleBoard"></div>
+      `;
+      const board = document.getElementById('puzzleBoard');
+      const slots = [
+        { x: 36, y: 44 },
+        { x: 146, y: 44 },
+        { x: 256, y: 44 },
+        { x: 36, y: 154 },
+        { x: 146, y: 154 },
+        { x: 256, y: 154 },
+        { x: 36, y: 264 },
+        { x: 146, y: 264 },
+        { x: 256, y: 264 }
+      ];
+      const pieces = [1,2,3,4,5,6,7,8,9];
+      pieces.forEach((pieceNumber, index) => {
+        const slot = document.createElement('div');
+        slot.className = 'puzzle-slot';
+        slot.style.left = `${slots[index].x}px`;
+        slot.style.top = `${slots[index].y}px`;
+        slot.textContent = `•`;
+        board.appendChild(slot);
+      });
+      pieces.forEach((pieceNumber, index) => {
+        const piece = document.createElement('div');
+        piece.className = 'puzzle-piece';
+        piece.dataset.number = String(pieceNumber);
+        piece.textContent = pieceNumber;
+        piece.style.left = `${24 + (index % 3) * 110}px`;
+        piece.style.top = `${24 + Math.floor(index / 3) * 110}px`;
+        let offsetX = 0;
+        let offsetY = 0;
+        piece.addEventListener('pointerdown', (event) => {
+          piece.classList.add('dragging');
+          const rect = piece.getBoundingClientRect();
+          offsetX = event.clientX - rect.left;
+          offsetY = event.clientY - rect.top;
+          piece.setPointerCapture(event.pointerId);
+        });
+        piece.addEventListener('pointermove', (event) => {
+          if (!piece.classList.contains('dragging')) return;
+          piece.style.left = `${event.clientX - offsetX - board.getBoundingClientRect().left}px`;
+          piece.style.top = `${event.clientY - offsetY - board.getBoundingClientRect().top}px`;
+        });
+        piece.addEventListener('pointerup', (event) => {
+          piece.classList.remove('dragging');
+          const rect = piece.getBoundingClientRect();
+          const boardRect = board.getBoundingClientRect();
+          const relativeX = rect.left - boardRect.left;
+          const relativeY = rect.top - boardRect.top;
+          const target = slots[pieceNumber - 1];
+          const snapped = Math.abs(relativeX - target.x) < 44 && Math.abs(relativeY - target.y) < 44;
+          if (snapped) {
+            piece.style.left = `${target.x}px`;
+            piece.style.top = `${target.y}px`;
+            piece.classList.add('correct');
+            playTone(520 + pieceNumber * 20, 0.08, 'sine', 0.016);
+            if (board.querySelectorAll('.puzzle-piece.correct').length === pieces.length) {
+              showToast('The pattern is settled.');
+            }
+          }
+        });
+        board.appendChild(piece);
+      });
+    }
+
+    function renderSlime() {
+      gameStageContent.innerHTML = `
+        <div style="display:grid;place-items:center;">
+          <div class="slime" id="slimeBlob"></div>
+        </div>
+      `;
+      const slime = document.getElementById('slimeBlob');
+      let dragging = false;
+      slime.addEventListener('pointerdown', () => {
+        dragging = true;
+        slime.style.borderRadius = '50% 30% 70% 40%';
+        playTone(300, 0.06, 'triangle', 0.016);
+      });
+      slime.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        const x = Math.min(90, Math.max(10, event.movementX / 4));
+        const y = Math.min(90, Math.max(10, event.movementY / 4));
+        slime.style.transform = `scale(${1 + x / 180}) translate(${x / 5}px, ${y / 5}px)`;
+      });
+      slime.addEventListener('pointerup', () => {
+        dragging = false;
+        slime.style.transform = 'scale(1) translate(0,0)';
+        slime.style.borderRadius = '60% 40% 70% 30%';
+      });
+    }
+
+    function renderTypeStressAway() {
+      gameStageContent.innerHTML = `
+        <textarea class="type-field" id="typeField" placeholder="Type anything..."></textarea>
+        <div class="dissolve-preview" id="dissolvePreview"></div>
+      `;
+      const field = document.getElementById('typeField');
+      const preview = document.getElementById('dissolvePreview');
+      field.addEventListener('input', () => {
+        const char = field.value.slice(-1);
+        if (!char) return;
+        const span = document.createElement('span');
+        span.className = 'dissolve-char';
+        span.textContent = char;
+        preview.appendChild(span);
+        setTimeout(() => span.remove(), 700);
+        playTone(520 + Math.random() * 80, 0.06, 'sine', 0.015);
+      });
+    }
+
+    function renderFeather() {
+      gameStageContent.innerHTML = `
+        <div class="canvas-wrap">
+          <canvas id="featherCanvas"></canvas>
+        </div>
+      `;
+      const canvas = document.getElementById('featherCanvas');
+      const ctx = canvas.getContext('2d');
+      let x = 80;
+      let y = 80;
+      let targetX = 80;
+      let targetY = 80;
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * (window.devicePixelRatio || 1);
+        canvas.height = rect.height * (window.devicePixelRatio || 1);
+        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      function draw() {
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        x += (targetX - x) * 0.08;
+        y += (targetY - y) * 0.08;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(y / 40) * 0.16);
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(22, -26, 46, -8);
+        ctx.quadraticCurveTo(44, 12, 18, 22);
+        ctx.quadraticCurveTo(0, 28, -14, 20);
+        ctx.quadraticCurveTo(-12, 6, 0, 0);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(40, -6, 5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        state.activeAnimation = requestAnimationFrame(draw);
+      }
+      draw();
+      canvas.addEventListener('pointermove', (event) => {
+        const rect = canvas.getBoundingClientRect();
+        targetX = event.clientX - rect.left;
+        targetY = event.clientY - rect.top;
+      });
+    }
+
+    function renderMandala() {
+      gameStageContent.innerHTML = `
+        <div class="canvas-wrap">
+          <canvas id="mandalaCanvas"></canvas>
+        </div>
+        <div class="control-row"><button class="btn-primary" id="mandalaClearBtn">Reset</button></div>
+      `;
+      const canvas = document.getElementById('mandalaCanvas');
+      const ctx = canvas.getContext('2d');
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * (window.devicePixelRatio || 1);
+        canvas.height = rect.height * (window.devicePixelRatio || 1);
+        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+        ctx.lineCap = 'round';
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      let drawing = false;
+      function drawAt(x, y) {
+        const rect = canvas.getBoundingClientRect();
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+        ctx.lineWidth = 1.6;
+        for (let i = 0; i < 12; i += 1) {
+          const angle = (Math.PI / 6) * i;
+          const rotatedX = centerX + (x - centerX) * Math.cos(angle) - (y - centerY) * Math.sin(angle);
+          const rotatedY = centerY + (x - centerX) * Math.sin(angle) + (y - centerY) * Math.cos(angle);
+          ctx.beginPath();
+          ctx.moveTo(centerX, centerY);
+          ctx.lineTo(rotatedX, rotatedY);
+          ctx.stroke();
+        }
+        playTone(300 + i * 16, 0.04, 'sine', 0.013);
+      }
+      canvas.addEventListener('pointerdown', (event) => {
+        drawing = true;
+        const rect = canvas.getBoundingClientRect();
+        drawAt(event.clientX - rect.left, event.clientY - rect.top);
+      });
+      canvas.addEventListener('pointermove', (event) => {
+        if (!drawing) return;
+        const rect = canvas.getBoundingClientRect();
+        drawAt(event.clientX - rect.left, event.clientY - rect.top);
+      });
+      canvas.addEventListener('pointerup', () => { drawing = false; });
+      document.getElementById('mandalaClearBtn').addEventListener('click', () => {
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
